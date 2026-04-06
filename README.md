@@ -18,17 +18,13 @@
 
 ## 界面预览
 
-建议在仓库中后续补充截图，例如：
+### 串口 / 网络助手页
 
-- `docs/images/serial-page.png`
-- `docs/images/pid-page.png`
-- `docs/images/installer.png`
+![串口与网络助手界面](./1.png)
 
-示例展示区域建议放：
+### PID 调参页
 
-- 串口/网络助手页面
-- PID 调参页面
-- 安装包界面
+![PID 调参界面](./2.png)
 
 ## 功能概览
 
