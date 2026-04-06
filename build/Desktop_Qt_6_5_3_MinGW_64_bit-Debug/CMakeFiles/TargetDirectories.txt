@@ -1,0 +1,9 @@
+D:/code/qt_code/PID_tools/build/Desktop_Qt_6_5_3_MinGW_64_bit-Debug/CMakeFiles/PID_tools.dir
+D:/code/qt_code/PID_tools/build/Desktop_Qt_6_5_3_MinGW_64_bit-Debug/CMakeFiles/edit_cache.dir
+D:/code/qt_code/PID_tools/build/Desktop_Qt_6_5_3_MinGW_64_bit-Debug/CMakeFiles/rebuild_cache.dir
+D:/code/qt_code/PID_tools/build/Desktop_Qt_6_5_3_MinGW_64_bit-Debug/CMakeFiles/list_install_components.dir
+D:/code/qt_code/PID_tools/build/Desktop_Qt_6_5_3_MinGW_64_bit-Debug/CMakeFiles/install.dir
+D:/code/qt_code/PID_tools/build/Desktop_Qt_6_5_3_MinGW_64_bit-Debug/CMakeFiles/install/local.dir
+D:/code/qt_code/PID_tools/build/Desktop_Qt_6_5_3_MinGW_64_bit-Debug/CMakeFiles/install/strip.dir
+D:/code/qt_code/PID_tools/build/Desktop_Qt_6_5_3_MinGW_64_bit-Debug/CMakeFiles/PID_tools_autogen_timestamp_deps.dir
+D:/code/qt_code/PID_tools/build/Desktop_Qt_6_5_3_MinGW_64_bit-Debug/CMakeFiles/PID_tools_autogen.dir

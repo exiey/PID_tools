@@ -1,0 +1,5 @@
+;!@Install@!UTF-8!
+Title="PID调参助手 安装包"
+BeginPrompt="将安装 PID 调参助手，并创建桌面快捷方式。是否继续？"
+RunProgram="install.cmd"
+;!@InstallEnd@!

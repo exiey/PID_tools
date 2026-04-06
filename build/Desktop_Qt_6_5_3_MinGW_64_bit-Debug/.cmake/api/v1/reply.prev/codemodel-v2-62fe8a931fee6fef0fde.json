@@ -1,0 +1,79 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Debug-2b4259fa844fd3354540.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "PID_tools",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "PID_tools::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-PID_tools-Debug-a20d1308332842b6799a.json",
+					"name" : "PID_tools",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "PID_tools_autogen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-PID_tools_autogen-Debug-b0a919848ba3497359b6.json",
+					"name" : "PID_tools_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "PID_tools_autogen_timestamp_deps::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-PID_tools_autogen_timestamp_deps-Debug-01b7f1704f91b25a8d13.json",
+					"name" : "PID_tools_autogen_timestamp_deps",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "D:/code/qt_code/PID_tools/build/Desktop_Qt_6_5_3_MinGW_64_bit-Debug",
+		"source" : "D:/code/qt_code/PID_tools"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 6
+	}
+}

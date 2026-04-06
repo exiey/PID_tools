@@ -1,0 +1,5 @@
+;!@Install@!UTF-8!
+Title="PID tools setup"
+BeginPrompt="Install PID tools and create a desktop shortcut?"
+RunProgram="hidcon:install.cmd"
+;!@InstallEnd@!

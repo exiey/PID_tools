@@ -1,0 +1,13 @@
+# ninja log v5
+12	164	0	D:/code/qt_code/PID_tools/build/Desktop_Qt_6_5_3_MinGW_64_bit-Release/CMakeFiles/cmake.verify_globs	f5a184f2017d54e8
+166	1169	7971531035251598	PID_tools_autogen/timestamp	623f1cc542c31cd8
+166	1169	7971531035251598	PID_tools_autogen/mocs_compilation.cpp	623f1cc542c31cd8
+166	1169	7971531035251598	D:/code/qt_code/PID_tools/build/Desktop_Qt_6_5_3_MinGW_64_bit-Release/PID_tools_autogen/timestamp	623f1cc542c31cd8
+166	1169	7971531035251598	D:/code/qt_code/PID_tools/build/Desktop_Qt_6_5_3_MinGW_64_bit-Release/PID_tools_autogen/mocs_compilation.cpp	623f1cc542c31cd8
+1169	3719	7971531062037138	CMakeFiles/PID_tools.dir/PID_tools_autogen/mocs_compilation.cpp.obj	3527c802eae1cb1c
+1181	3793	7971531062781160	CMakeFiles/PID_tools.dir/main.cpp.obj	d4183e4e54ed43a4
+1196	3923	7971531064056443	CMakeFiles/PID_tools.dir/mainwindow.cpp.obj	e7897587433275e9
+1234	4955	7971531074378878	CMakeFiles/PID_tools.dir/mainwindow_pid.cpp.obj	57b79bf648b2606b
+1221	5491	7971531079779970	CMakeFiles/PID_tools.dir/mainwindow_transport.cpp.obj	e502c3a024c0ed6f
+1209	5695	7971531081807509	CMakeFiles/PID_tools.dir/mainwindow_ui.cpp.obj	4a2ac124eff55be8
+5695	6011	7971531084902122	PID_tools.exe	7b1a12a8918c186a
