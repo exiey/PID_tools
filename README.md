@@ -1,21 +1,81 @@
 # PID 调参助手
 
-一个基于 Qt 6 的桌面调试工具，集成了串口调试、TCP/UDP 网络调试、PID 参数整定、串级 PID 观测和实时趋势曲线显示，适合单片机、嵌入式控制器、运动控制或飞控相关项目的联调使用。
+基于 Qt 6 的桌面调试工具，集成串口调试、TCP/UDP 网络调试、PID 参数整定、串级 PID 观测和实时趋势曲线显示，适合单片机、嵌入式控制器、运动控制、飞控等场景的联调使用。
 
-## 功能特性
+## 项目亮点
 
 - 支持 `串口 / TCP Server / TCP Client / UDP` 四种通信方式
-- 支持自动解析 `键值对 / CSV / JSON` 格式的数据帧
-- PID 页面支持外环、内环双环串级 PID 参数整定
-- `Kp / Ki / Kd / 设定值 / 窗口点数` 已统一禁用鼠标滚轮误触
-- 实时趋势图同屏显示：
+- 支持自动解析 `键值对 / CSV / JSON` 三种数据格式
+- 支持外环、内环双环串级 PID 参数整定
+- 支持实时趋势图显示：
   - 期望值
   - 当前值
   - PID 输出
-- 支持内置仿真，可在没有下位机时先验证调参界面
-- 左侧导航栏支持收起展开
-- 页面支持滚轮上下滑动，布局会随窗口宽度自动适配
-- 已提供 Windows 便携版和 NSIS 安装包
+- 支持仿真模式，无下位机也能先验证界面和流程
+- 支持滚轮上下滑动页面，自适应窗口布局
+- 已处理常见滚轮误触问题，参数控件不会因滚轮误改值
+- 已提供便携版和 NSIS 安装包
+
+## 界面预览
+
+建议在仓库中后续补充截图，例如：
+
+- `docs/images/serial-page.png`
+- `docs/images/pid-page.png`
+- `docs/images/installer.png`
+
+示例展示区域建议放：
+
+- 串口/网络助手页面
+- PID 调参页面
+- 安装包界面
+
+## 功能概览
+
+### 1. 串口与网络调试
+
+支持以下通信模式：
+
+- 串口
+- TCP Server
+- TCP Client
+- UDP
+
+支持功能：
+
+- 发送与接收日志
+- HEX 发送
+- 自动追加换行
+- 时间戳日志
+- 本地/远程地址显示
+- 串口参数设置
+- 统一的数据流解析入口
+
+### 2. PID 调参
+
+支持以下调参能力：
+
+- 外环 PID
+- 内环 PID
+- 串级 PID 参数下发
+- 设定值调整
+- 曲线窗口点数控制
+- 快照请求
+- 内置仿真
+
+### 3. 实时趋势图
+
+趋势图颜色约定：
+
+- 黄线：期望值
+- 蓝线：当前值
+- 橙色虚线：PID 输出
+
+图表用于快速观察：
+
+- 跟踪误差
+- 输出变化趋势
+- 双环调节效果
 
 ## 推荐数据协议
 
@@ -25,21 +85,19 @@
 target=100,current=84.2,output=28.5,innerTarget=33.1,innerCurrent=30.4,innerOutput=19.6
 ```
 
-也支持以下格式：
-
-### CSV
+### CSV 示例
 
 ```text
 100,84.2,28.5,30.4
 ```
 
-或者带时间戳：
+带时间戳的 CSV：
 
 ```text
 1234,100,84.2,28.5,33.1,30.4,19.6
 ```
 
-### JSON
+### JSON 示例
 
 ```json
 {
@@ -52,24 +110,26 @@ target=100,current=84.2,output=28.5,innerTarget=33.1,innerCurrent=30.4,innerOutp
 }
 ```
 
-## 项目结构
+## 快速开始
 
-项目已经按模块拆分，便于后续维护和扩展：
+### 方式一：直接运行便携版
 
-- `main.cpp`
-  - 程序入口
-- `mainwindow.h`
-  - 主窗口声明、控件成员、通信与 PID 接口定义
-- `mainwindow.cpp`
-  - 主窗口构造与初始化入口
-- `mainwindow_ui.cpp`
-  - 界面构建、主题样式、响应式布局、侧栏与页面结构
-- `mainwindow_transport.cpp`
-  - 串口/TCP/UDP 通信、日志、收发、解析入口
-- `mainwindow_pid.cpp`
-  - PID 数据解析、图表刷新、仿真、参数同步与下发
-- `CMakeLists.txt`
-  - Qt Widgets / SerialPort / Charts / Network 构建配置
+如果目录中已经包含 Qt 运行依赖，双击：
+
+```text
+PID_tools.exe
+```
+
+即可直接运行。
+
+### 方式二：使用 NSIS 安装包
+
+安装包安装后会：
+
+- 安装到 `%LocalAppData%\PID_tools`
+- 创建桌面快捷方式
+- 创建开始菜单入口
+- 写入卸载信息
 
 ## 构建环境
 
@@ -78,7 +138,7 @@ target=100,current=84.2,output=28.5,innerTarget=33.1,innerCurrent=30.4,innerOutp
 - CMake 3.16+
 - Windows
 
-## 构建方式
+## 本地构建
 
 ### Debug
 
@@ -94,31 +154,26 @@ cmake -S . -B build\Desktop_Qt_6_5_3_MinGW_64_bit-Release -G Ninja -DCMAKE_BUILD
 cmake --build build\Desktop_Qt_6_5_3_MinGW_64_bit-Release
 ```
 
-## 安装与运行
+## 项目结构
 
-### 便携版
-
-便携版目录中包含 Qt 运行依赖，双击 `PID_tools.exe` 即可运行。
-
-### NSIS 安装包
-
-已生成 NSIS 安装包版本，安装后会：
-
-- 安装到 `%LocalAppData%\PID_tools`
-- 创建桌面快捷方式
-- 创建开始菜单入口
-- 提供卸载程序
+- `main.cpp`
+  - 程序入口
+- `mainwindow.h`
+  - 主窗口声明、控件成员、通信与 PID 接口定义
+- `mainwindow.cpp`
+  - 主窗口构造与初始化入口
+- `mainwindow_ui.cpp`
+  - 界面搭建、主题样式、响应式布局、侧栏与页面结构
+- `mainwindow_transport.cpp`
+  - 串口/TCP/UDP 通信、日志、收发、解析入口
+- `mainwindow_pid.cpp`
+  - PID 数据解析、图表刷新、仿真、参数同步与下发
+- `CMakeLists.txt`
+  - Qt Widgets / SerialPort / Charts / Network 构建配置
 
 ## 使用说明
 
 ### 串口/网络助手页
-
-可以在顶部选择传输方式：
-
-- 串口
-- TCP Server
-- TCP Client
-- UDP
 
 页面包含三块核心区域：
 
@@ -126,7 +181,7 @@ cmake --build build\Desktop_Qt_6_5_3_MinGW_64_bit-Release
 - 发送区
 - 通信设置
 
-其中状态栏会显示：
+状态区会显示：
 
 - 本地地址/端口
 - 远程地址/端口
@@ -134,7 +189,7 @@ cmake --build build\Desktop_Qt_6_5_3_MinGW_64_bit-Release
 
 ### PID 调参页
 
-PID 页面主要包含：
+页面包含：
 
 - 目标值 / 当前值 / PID 输出状态卡片
 - 大尺寸实时趋势图
@@ -142,20 +197,45 @@ PID 页面主要包含：
 - 内环 PID 参数设置
 - 操作区与仿真控制
 
-趋势图颜色约定：
+## 安装包说明
 
-- 黄线：期望值
-- 蓝线：当前值
-- 橙色虚线：PID 输出
+当前项目已支持：
 
-## 后续可扩展方向
+- 便携版运行目录
+- NSIS 安装包
 
-- Modbus RTU / Modbus TCP
-- MQTT 调试
-- 实时图表缩放与拖动
-- 参数配置文件导入导出
-- 多设备连接页签
-- 更完整的安装器图标、版本信息和自动升级
+如果后续继续完善，可以补：
+
+- 自定义应用图标
+- 安装器图标
+- 版本号
+- 发布页二进制下载
+
+## 路线图
+
+- [x] 串口助手页面
+- [x] PID 调参页面
+- [x] 实时趋势图
+- [x] TCP Server / TCP Client / UDP
+- [x] 串级 PID 支持
+- [x] 滚轮误触保护
+- [x] 模块化多文件拆分
+- [x] NSIS 安装包
+- [ ] 图表拖拽与缩放
+- [ ] 参数配置导入导出
+- [ ] 多连接会话管理
+- [ ] Modbus RTU / Modbus TCP
+- [ ] MQTT 调试支持
+
+## License
+
+当前仓库尚未补充正式许可证文件。
+
+如果准备作为开源项目长期维护，建议补一个 `LICENSE`，常见选择：
+
+- MIT
+- Apache-2.0
+- GPL-3.0
 
 ## 说明
 
